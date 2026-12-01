@@ -193,7 +193,10 @@ export default function FormPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative min-h-dvh overflow-hidden bg-[#fafafa] text-[#262627]">
+      <main
+        data-lenis-prevent
+        className="relative h-dvh overflow-y-auto overflow-x-hidden bg-[#fafafa] text-[#262627]"
+      >
         {/* progress */}
         <div className="fixed inset-x-0 top-0 z-20 h-1 bg-black/10">
           <motion.div

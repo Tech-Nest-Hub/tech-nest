@@ -25,6 +25,8 @@ export type Step = {
   exclusive?: string;
   /** an option from `options` that reveals a text box when picked (e.g. "Something else") */
   other?: string;
+  /** placeholder for the text box that `other` reveals */
+  otherPlaceholder?: string;
   /** an option from `options` that reveals a file picker (e.g. "Upload it now") */
   upload?: string;
   /** short plain-language explanation shown under an option, for clueless clients */
@@ -54,6 +56,7 @@ const BUDGET = [
   { usd: "Not sure yet", npr: "Not sure yet" },
 ];
 
+
 /* -------------------------------- conditions ------------------------------ */
 
 const hasPresence = (a: Answers) =>
@@ -76,6 +79,34 @@ export const STEPS: Step[] = [
     other: "Something else",
   },
   { id: "businessName", title: "What's the business or project called?", hint: "Not decided yet? Write 'not decided'.", type: "text", required: true },
+  {
+    id: "location",
+    title: "Where is your business located?",
+    hint: "City and area is enough, or paste a Google Maps link. Online only? Write 'online'.",
+    type: "text",
+    required: true,
+    placeholder: "e.g. Butwal, Traffic Chowk",
+  },
+  {
+    id: "hours",
+    title: "When is your business open?",
+    hint: "So I can show the right opening hours on your site.",
+    type: "single",
+    required: true,
+    options: [
+      "Weekdays, daytime",
+      "Every day, daytime",
+      "Every day, morning to late night",
+      "Open 24 hours",
+      "Custom hours",
+      "Not applicable",
+    ],
+    other: "Custom hours",
+    otherPlaceholder: "e.g. Sun–Fri 9am–7pm, Saturday closed",
+    descriptions: {
+      "Not applicable": "Online only, or a personal site",
+    },
+  },
   {
     id: "services",
     title: "What do you need built?",

@@ -7,6 +7,8 @@ const FIELDS = [
   "phone",
   "businessType",
   "businessName",
+  "location",
+  "hours",
   "services",
   "features",
   "presence",

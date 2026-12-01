@@ -85,7 +85,7 @@ const lineInput =
 export function Welcome({ dir, onStart }: { dir: number; onStart: () => void }) {
   return (
     <Group dir={dir}>
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center text-center">
         <Rise>
           <div className="flex flex-row items-center gap-2">
             <Avatar className="w-24 h-24 rounded-none">
@@ -480,7 +480,7 @@ export function Question({
                           autoFocus
                           value={(answers[otherKey(step.id)] as string) ?? ""}
                           onChange={(e) => onOther(e.target.value)}
-                          placeholder="Tell me what it is…"
+                          placeholder={step.otherPlaceholder ?? "Tell me what it is…"}
                           className={`${lineInput} mt-3 text-lg`}
                         />
                       </motion.div>
